@@ -22,7 +22,7 @@ RUN apt-get install -y libicu-dev
 RUN apt-get install -y ffmpeg
 RUN apt-get install -y npm
 
-RUN install-php-extensions @composer-2.6.6
+RUN install-php-extensions @composer-2.8.4
 RUN install-php-extensions \
     xdebug-3.2.2 \
     zip \
