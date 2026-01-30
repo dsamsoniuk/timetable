@@ -10,6 +10,6 @@ services:
     #   MYSQL_USER: ${MYSQL_USER}
     #   MYSQL_PASSWORD: ${MYSQL_PASSWORD}
 
-  #php_test:
-  #  extra_hosts:
-   #   - "host.docker.internal:host-gateway" # wymagane dla debugera - przy uzyciu zewnetrznym vscode
+  php_tt:
+   extra_hosts:
+     - "host.docker.internal:host-gateway" # wymagane dla debugera - przy uzyciu zewnetrznym vscode
