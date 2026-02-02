@@ -20,7 +20,7 @@ class DashboardController extends AbstractDashboardController
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
-            ->setTitle('App');
+            ->setTitle('Admin dashboard');
     }
 
     public function configureMenuItems(): iterable
