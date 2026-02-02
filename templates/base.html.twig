@@ -15,15 +15,16 @@
         {% endblock %}
     </head>
     <body>
-    <div class="container pt-5">
-        {% include '_menu_top.html.twig' %}
+        <div class="container pt-5">
+            {% include '_menu_top.html.twig' %}
 
-        <p>
-            {% include '_flash_messages.html.twig' %}
-        </p>
-    
-        {% block body %}{% endblock %}
-    </div>
+            <p>
+                {% include '_flash_messages.html.twig' %}
+            </p>
+        
+            {% block body %}{% endblock %}
+        </div>
+        {% include '_footer.html.twig' %}
 
     </body>
 </html>
