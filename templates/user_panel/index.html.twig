@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}User panel{% endblock %}
+{% block title %}User dashboard{% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
@@ -29,10 +29,10 @@
       </a>
     </header>
 
-    <div class="p-5 mb-4 bg-light rounded-3">
+    <div class="p-2 bg-light rounded-3">
       <div class="container-fluid py-5">
-        <h1 class="display-5 fw-bold">User panel</h1>
-        <p class="col-md-8 fs-4">Using a series of utilities, you can create this jumbotron, just like the one in previous versions of Bootstrap. Check out the examples below for how you can remix and restyle it to your liking.</p>
+        <h1 class="display-5 fw-bold">User dashboard</h1>
+        <p class="col-md-8 fs-4">Cool example how can look description user panel.</p>
         <button class="btn btn-primary btn-lg" type="button">Example button</button>
       </div>
     </div>
@@ -40,20 +40,26 @@
     <div class="row align-items-md-stretch">
       <div class="col-md-6">
         <div class="h-100 p-5 text-white bg-dark rounded-3">
-          <h2>Change your email</h2>
+          <h2>Change your data</h2>
           <p>
-            {{form_start(emailForm)}}
-              {{form_row(emailForm.email)}}
-              <button type="submit" class="btn btn-primary mt-3">Update email</button>
-            {{form_end(emailForm)}}
+            {{form_start(userForm)}}
+              {{form_row(userForm.email)}}
+              {{form_row(userForm.username)}}
+              <button type="submit" class="btn btn-primary mt-3">Save changes</button>
+            {{form_end(userForm)}}
           </p>
         </div>
       </div>
       <div class="col-md-6">
         <div class="h-100 p-5 bg-light border rounded-3">
-          <h2>Add borders</h2>
-          <p>Or, keep it light and add a border for some added definition to the boundaries of your content. Be sure to look under the hood at the source HTML here as we've adjusted the alignment and sizing of both column's content for equal-height.</p>
-          <button class="btn btn-outline-secondary" type="button">Example button</button>
+            <h2>Change your password</h2>
+            <p>
+              {{form_start(passwordForm)}}
+                {{form_row(passwordForm.password.first)}}
+                {{form_row(passwordForm.password.second)}}
+                <button type="submit" class="btn btn-primary mt-3">Change password</button>
+              {{form_end(passwordForm)}}
+            </p>
         </div>
       </div>
     </div>
