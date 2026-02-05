@@ -3,11 +3,9 @@
 namespace App\Controller;
 
 use App\Entity\User;
-use App\Form\EmailForm;
 use App\Form\PasswordFormType;
 use App\Form\UserType;
 use Doctrine\ORM\EntityManagerInterface;
-use Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -25,6 +23,7 @@ final class UserPanelController extends AbstractController
     {
         /** @var User $user */
         $user = $this->getUser();
+
         /**
          * User data form
          */
