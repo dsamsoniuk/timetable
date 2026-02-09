@@ -23,6 +23,7 @@ Encore
     .addEntry('app', './assets/app.js')
     .addEntry('user_panel', './assets/controllers/user_panel.js')
     .addEntry('login_panel', './assets/controllers/login_panel.js')
+    .addEntry('dashboard', './assets/controllers/admin/dashboard.js')
 
     // When enabled, Webpack "splits" your files into smaller pieces for greater optimization.
     .splitEntryChunks()
