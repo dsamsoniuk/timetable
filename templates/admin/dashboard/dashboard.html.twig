@@ -7,9 +7,10 @@
 
 {% block main %}
 <main>
-  <div class="container py-4">
+  <div class="container ">
   <div class="row">
-    <div class="col-sm-12 col-lg-6">
+    <div class="col-sm-12 col-xl-6">
+
       <div class="p-5 mb-4 bg-light rounded-3">
         <div class="container-fluid py-5">
           <h1 class="display-5 fw-bold">Admin dashboard</h1>
@@ -17,11 +18,37 @@
           <button class="btn btn-primary btn-lg" type="button">Example button</button>
         </div>
       </div>
+
+      <div class="col-sm-12 col-lg-8">
+      <div class="card shadow-sm ">
+        <div class="card-body">
+          <h5 class="card-title mb-4">System statistics</h5>
+
+          <div class="d-flex justify-content-between mb-2">
+            <span>number of users</span>
+            <strong>{{numberOfUsers}}</strong>
+          </div>
+
+          <div class="d-flex justify-content-between mb-2">
+            <span>number of messages</span>
+            <strong>{{numberOfMsg}}</strong>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <span>number of errors</span>
+            <strong class="text-danger">xyz</strong>
+          </div>
+        </div>
+      </div>
+
+      </div>
+
+
+
     </div>
     <div class="col-sm-12 col-lg-6">
       <canvas id="myChart"></canvas>
       <canvas id="myChart2"></canvas>
-
     </div>
   </div>
 

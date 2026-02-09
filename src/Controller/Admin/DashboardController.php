@@ -4,6 +4,8 @@ namespace App\Controller\Admin;
 
 use App\Entity\ContactMessage;
 use App\Entity\User;
+use App\Repository\ContactMessageRepository;
+use App\Repository\UserRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
@@ -13,9 +15,17 @@ use Symfony\Component\HttpFoundation\Response;
 #[AdminDashboard(routePath: '/admin', routeName: 'admin')]
 class DashboardController extends AbstractDashboardController
 {
+    public function __construct(private UserRepository $userRepo, private ContactMessageRepository $contactRepo){
+    }
     public function index(): Response
     {
-        return $this->render('admin/dashboard/dashboard.html.twig');
+        $numberOfUsers = $this->userRepo->createQueryBuilder('u')->select('COUNT(u.id)')->getQuery()->getSingleScalarResult();
+        $numberOfMsg = $this->contactRepo->createQueryBuilder('m')->select('COUNT(m.id)')->getQuery()->getSingleScalarResult();
+
+        return $this->render('admin/dashboard/dashboard.html.twig', [
+            'numberOfUsers' => $numberOfUsers,
+            'numberOfMsg' => $numberOfMsg,
+        ]);
     }
 
     public function configureDashboard(): Dashboard
