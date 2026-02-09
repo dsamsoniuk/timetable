@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello ContactController!{% endblock %}
+
+{% block body %}
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-12 col-lg-5">
+            <h2>Send message</h2>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-lg-5">
+            {{form_start(form)}}
+            {{form_end(form)}}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -2,6 +2,7 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\ContactMessage;
 use App\Entity\User;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
@@ -26,11 +27,15 @@ class DashboardController extends AbstractDashboardController
     public function configureMenuItems(): iterable
     {
         yield MenuItem::linkToRoute('back to page', 'fa fa-arrow-left', 'app_main');
+        yield MenuItem::section(label: 'Main');
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
+        yield MenuItem::section(label: 'Models');
+        yield MenuItem::linkToCrud('User', 'fas fa-comments', User::class);
         yield MenuItem::section(label: 'Misc');
-        yield MenuItem::subMenu('Models', 'fa fa-circle')
-            ->setSubItems([
-                MenuItem::linkToCrud('User', 'fas fa-comments', User::class)
-            ]);
+        yield MenuItem::linkToCrud('Contact message', 'fas fa-comments', ContactMessage::class);
+        // yield MenuItem::subMenu('Models', 'fa fa-circle')
+        //     ->setSubItems([
+        //         MenuItem::linkToCrud('User', 'fas fa-comments', User::class)
+        //     ]);
     }
 }
