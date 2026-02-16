@@ -3,7 +3,7 @@ services:
   # Serwer MySQL
   mysql_tt:
     env_file:
-      - .env
+      - .env.dev
     # environment:
     #   MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD} # default z .env
     #   MYSQL_DATABASE: ${MYSQL_DATABASE}

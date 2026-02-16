@@ -21,6 +21,7 @@ Encore
      * and one CSS file (e.g. app.css) if your JavaScript imports CSS.
      */
     .addEntry('app', './assets/app.js')
+    .addEntry('calendary', './assets/controllers/calendary.js')
     .addEntry('user_panel', './assets/controllers/user_panel.js')
     .addEntry('login_panel', './assets/controllers/login_panel.js')
     .addEntry('dashboard', './assets/controllers/admin/dashboard.js')
