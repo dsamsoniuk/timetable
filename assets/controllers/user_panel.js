@@ -1,3 +1,3 @@
 import '../styles/user_panel.css';
 
-console.log('hello panel2')
+console.log('hello user panel')

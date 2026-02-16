@@ -2,8 +2,8 @@ FROM php:8.4-fpm
 
 USER root
 
-RUN groupadd -g 1000 tt_user && \
-    useradd -u 1000 -g tt_user -m -s /bin/bash tt_user
+RUN groupadd -g 1000 kit_user && \
+    useradd -u 1000 -g kit_user -m -s /bin/bash kit_user
 # -m - create home dir for user
 WORKDIR /app
 
@@ -31,7 +31,6 @@ RUN install-php-extensions \
 RUN docker-php-ext-configure intl \
     && docker-php-ext-install intl
     
-
 RUN git config --global --add safe.directory /app
 
-USER tt_user
+USER usertt

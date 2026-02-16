@@ -5,6 +5,12 @@
 {% block stylesheets %}
     {{parent()}}
     {{ encore_entry_link_tags('login_panel') }}
+
+{% endblock %}
+
+{% block javascripts %}
+    {{parent()}}
+    {{ encore_entry_script_tags('login_panel') }}
 {% endblock %}
 
 {% block body %}

@@ -32,6 +32,10 @@ security:
             remember_me:
                 secret: '%kernel.secret%'
                 lifetime: 604800 # 1 week in seconds
+
+            # login limiter
+            login_throttling: 
+                max_attempts: 3 # 3 times per minute ...
                 
             # Activate different ways to authenticate:
             # https://symfony.com/doc/current/security.html#the-firewall

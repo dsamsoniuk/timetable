@@ -19,7 +19,7 @@ services:
     restart: on-failure
     user: "${DOCKER_USER_ID:-1000}:${DOCKER_GROUP_ID:-1000}"
     depends_on:
-      - mysql_tt 
+      - mysql_tt
     networks:
       - timetable_net
       # - jenkins_test
