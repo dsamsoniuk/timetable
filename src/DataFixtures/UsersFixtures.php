@@ -17,15 +17,15 @@ class UsersFixtures extends Fixture
         $user->setIsVerified(true);
         $user->setUsername('Admin');
         $user->setRoles(['ROLE_ADMIN']);
-        $user->setPassword($this->userPasswordHasher->hashPassword($user, 'admin12'));
+        $user->setPassword($this->userPasswordHasher->hashPassword($user, 'admin'));
         $manager->persist($user);
 
         $user = new User();
-        $user->setEmail('worker@test.pl');
+        $user->setEmail('pracownik@test.pl');
         $user->setIsVerified(true);
-        $user->setUsername('Worker');
-        $user->setRoles(['ROLE_WORKER']);
-        $user->setPassword($this->userPasswordHasher->hashPassword($user, 'worker12'));
+        $user->setUsername('Instruktor Joe');
+        $user->setRoles(['ROLE_INSTRUCTOR']);
+        $user->setPassword($this->userPasswordHasher->hashPassword($user, 'pracownik'));
         $manager->persist($user);
 
         $manager->flush();
