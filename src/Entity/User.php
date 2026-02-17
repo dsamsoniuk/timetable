@@ -75,9 +75,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     }
     public static function getRoleList(): array{
         return [
+            'Admin' => 'ROLE_ADMIN',
             // 'Użytkownik'     => 'ROLE_USER',
             'Instruktor' => 'ROLE_INSTRUCTOR',
-            'Admin' => 'ROLE_ADMIN',
+            'Student' => 'ROLE_STUDENT',
         ];
     }
     /**

@@ -26,7 +26,6 @@ class UserCrudController extends AbstractCrudController
     {
         return User::class;
     }
-
     public function configureFields(string $pageName): iterable
     {
         return [
@@ -44,8 +43,7 @@ class UserCrudController extends AbstractCrudController
                 ->onlyOnForms(),
             ChoiceField::new('roles')
                 ->allowMultipleChoices()
-                ->setChoices(User::getRoleList())
-                ->setFormTypeOption('data', ['ROLE_INSTRUCTOR']),
+                ->setChoices(User::getRoleList()),
             BooleanField::new('isVerified')
                 ->setFormTypeOption('data',true),
 

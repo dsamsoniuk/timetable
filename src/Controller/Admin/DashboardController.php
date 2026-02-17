@@ -39,10 +39,16 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToRoute('back to page', 'fa fa-arrow-left', 'app_main');
         yield MenuItem::section(label: 'Main');
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
-        yield MenuItem::section(label: 'Models');
-        yield MenuItem::linkToCrud('User', 'fas fa-comments', User::class);
+
+        yield MenuItem::section(label: 'Użytkownicy');
+        yield MenuItem::linkToCrud('Wszyscy', 'fas fa-users', User::class);
+        yield MenuItem::linkToCrud('Instruktorzy', 'fa fa-users', User::class)
+            ->setController(InstructorCrudController::class);
+        yield MenuItem::linkToCrud('Student', 'fa fa-users', User::class)
+            ->setController(StudentCrudController::class);
+
         yield MenuItem::section(label: 'Misc');
-        yield MenuItem::linkToCrud('Contact message', 'fas fa-comments', ContactMessage::class);
+        yield MenuItem::linkToCrud('Wiadomości', 'fas fa-comments', ContactMessage::class);
         // yield MenuItem::subMenu('Models', 'fa fa-circle')
         //     ->setSubItems([
         //         MenuItem::linkToCrud('User', 'fas fa-comments', User::class)

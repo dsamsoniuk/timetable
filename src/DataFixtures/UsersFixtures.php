@@ -28,6 +28,14 @@ class UsersFixtures extends Fixture
         $user->setPassword($this->userPasswordHasher->hashPassword($user, 'pracownik'));
         $manager->persist($user);
 
+        $user = new User();
+        $user->setEmail('student@test.pl');
+        $user->setIsVerified(true);
+        $user->setUsername('Student Jacek');
+        $user->setRoles(['ROLE_STUDENT']);
+        $user->setPassword($this->userPasswordHasher->hashPassword($user, 'student'));
+        $manager->persist($user);
+
         $manager->flush();
     }
 }
