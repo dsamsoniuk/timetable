@@ -12,32 +12,37 @@ import $ from 'jquery';  // jQuery musi być tutaj
 // Calendar
 document.addEventListener('DOMContentLoaded', function() {
 
-    function handleClick(date, event = null) {
+    function handleClick(date, event = null, type = null) {
         // console.log('Data:', date);
         // if (event) {
         //     console.log('Event:', event.title);
         // }
-        let url = `/calendary?date=${date}&param1=wartosc1`;
-        window.location.href = url;
+        console.log(date)
+        if (type === 'dayGridMonth') {
+            let url = `/calendary/day?date=${date}`;
+            window.location.href = url;
+        }
     }
 
     const calendarEl = document.getElementById('calendar')
     const calendaryType = calendarEl.getAttribute('data-type') === 'day' ? 'timeGridDay' : 'dayGridMonth' 
-
+    const calendaryDate = calendarEl.getAttribute('data-date')
+    
     const calendar = new Calendar(calendarEl, {
         plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
         initialView: calendaryType,
         selectable: true,
+        initialDate: calendaryDate === '' ?  '2026-02-11' : calendaryDate,
         dateClick: function(info) {
-            handleClick(info.dateStr);
+            handleClick(calendaryDate ? calendaryDate : info.dateStr, null, calendaryType);
         },
         eventClick: function(info) {
-            handleClick(info.event.startStr, info.event);
+            handleClick(calendaryDate ? calendaryDate : info.event.startStr, info.event, calendaryType);
         },
         headerToolbar: {
-            left: 'prev,next today',
-            center: 'title',
-            right: 'dayGridMonth,timeGridWeek,timeGridDay',
+            // left: 'prev,next today',
+            // center: 'title',
+            // right: 'dayGridMonth,timeGridWeek,timeGridDay',
         },
         events: [
             { title: 'Jacek Placek', start: '2026-02-16T10:00:00', end: '2026-02-16T12:00:00' },
