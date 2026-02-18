@@ -29,20 +29,35 @@ document.addEventListener('DOMContentLoaded', function() {
     const calendaryDate = calendarEl.getAttribute('data-date')
     
     const calendar = new Calendar(calendarEl, {
+        locale: 'pl',
+        buttonText: {
+            today: 'Dzisiaj',
+        },
+        allDayText: 'Cały dzień',
+        customButtons: {
+            myLinkButton: {
+                text: 'Pokaż miesiąc',
+                click: function () {
+                    window.location.href = '/calendary';
+                }
+            }
+        },
         plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
         initialView: calendaryType,
         selectable: true,
+        headerToolbar: {
+            left: 'myLinkButton',
+            right: 'prev,next today',
+            center: 'title',
+            // left: 'dayGridMonth,timeGridWeek,timeGridDay',
+            // right: 'dayGridMonth',
+        },
         initialDate: calendaryDate === '' ?  '2026-02-11' : calendaryDate,
         dateClick: function(info) {
             handleClick(calendaryDate ? calendaryDate : info.dateStr, null, calendaryType);
         },
         eventClick: function(info) {
             handleClick(calendaryDate ? calendaryDate : info.event.startStr, info.event, calendaryType);
-        },
-        headerToolbar: {
-            // left: 'prev,next today',
-            // center: 'title',
-            // right: 'dayGridMonth,timeGridWeek,timeGridDay',
         },
         events: [
             { title: 'Jacek Placek', start: '2026-02-16T10:00:00', end: '2026-02-16T12:00:00' },
