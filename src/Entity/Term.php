@@ -29,7 +29,10 @@ class Term
 
     #[ORM\Column]
     private ?\DateTime $end_date = null;
-
+    public function __construct(){
+        $this->start_date = new \DateTime();
+        $this->end_date = new \DateTime();
+    }
     public function getId(): ?int
     {
         return $this->id;

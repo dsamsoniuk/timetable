@@ -32,7 +32,24 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $this->getEntityManager()->persist($user);
         $this->getEntityManager()->flush();
     }
-
+    public function createInstructorsQueryBuilder()
+    {
+        return $this->createQueryBuilder('u')
+            ->andWhere('u.roles LIKE :role')
+            ->andWhere('u.is_active LIKE :isActive')
+            ->setParameter('role', '%ROLE_INSTRUCTOR%')
+            ->setParameter('isActive', 1)
+            ;
+    }
+    public function createStudentQueryBuilder()
+    {
+        return $this->createQueryBuilder('u')
+            ->andWhere('u.roles LIKE :role')
+            ->andWhere('u.is_active LIKE :isActive')
+            ->setParameter('role', '%ROLE_STUDENT%')
+            ->setParameter('isActive', 1)
+;
+    }
     //    /**
     //     * @return User[] Returns an array of User objects
     //     */

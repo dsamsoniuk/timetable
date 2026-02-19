@@ -47,6 +47,7 @@ class InstructorCrudController extends AbstractCrudController
         return [
             TextField::new('username'),
             TextField::new('email'),
+            BooleanField::new('isActive'),
             TextField::new('password')
                 ->setFormType(RepeatedType::class)
                 ->setFormTypeOptions([
