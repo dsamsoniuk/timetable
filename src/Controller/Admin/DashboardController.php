@@ -2,7 +2,9 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\Address;
 use App\Entity\ContactMessage;
+use App\Entity\Term;
 use App\Entity\User;
 use App\Repository\ContactMessageRepository;
 use App\Repository\UserRepository;
@@ -46,6 +48,10 @@ class DashboardController extends AbstractDashboardController
             ->setController(InstructorCrudController::class);
         yield MenuItem::linkToCrud('Student', 'fa fa-users', User::class)
             ->setController(StudentCrudController::class);
+        yield MenuItem::linkToCrud('Adresy studentow', 'fas fa-users', Address::class);
+
+        yield MenuItem::section(label: 'Kalendarz');
+        yield MenuItem::linkToCrud('Terminy', 'fas fa-comments', Term::class);
 
         yield MenuItem::section(label: 'Misc');
         yield MenuItem::linkToCrud('Wiadomości', 'fas fa-comments', ContactMessage::class);

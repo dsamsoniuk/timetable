@@ -17,7 +17,6 @@ document.addEventListener('DOMContentLoaded', function() {
         // if (event) {
         //     console.log('Event:', event.title);
         // }
-        console.log(date)
         if (type === 'dayGridMonth') {
             let url = `/calendary/day?date=${date}`;
             window.location.href = url;
@@ -76,7 +75,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 end: '2026-02-22'
             }
         ]
-    })
+    });
+    
     calendar.render()
 
 

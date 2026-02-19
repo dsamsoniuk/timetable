@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -36,6 +38,34 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private bool $isVerified = false;
 
+    /**
+     * @var Collection<int, Term>
+     */
+    #[ORM\OneToMany(targetEntity: Term::class, mappedBy: 'instructor')]
+    private Collection $instructor_terms;
+
+    /**
+     * @var Collection<int, Term>
+     */
+    #[ORM\OneToMany(targetEntity: Term::class, mappedBy: 'student')]
+    private Collection $student_temrs;
+
+    /**
+     * @var Collection<int, Address>
+     */
+    #[ORM\OneToMany(targetEntity: Address::class, mappedBy: 'user', orphanRemoval: true)]
+    private Collection $addresses;
+
+    public function __construct()
+    {
+        $this->instructor_terms = new ArrayCollection();
+        $this->student_temrs = new ArrayCollection();
+        $this->addresses = new ArrayCollection();
+    }
+    public function __toString(): string
+    {
+        return $this->username ?: $this->email ?: 'User';
+    }
 
     public function getId(): ?int
     {
@@ -139,6 +169,96 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setIsVerified(bool $isVerified): static
     {
         $this->isVerified = $isVerified;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Term>
+     */
+    public function getInstructorTerms(): Collection
+    {
+        return $this->instructor_terms;
+    }
+
+    public function addInstructorTerm(Term $instructorTerm): static
+    {
+        if (!$this->instructor_terms->contains($instructorTerm)) {
+            $this->instructor_terms->add($instructorTerm);
+            $instructorTerm->setInstructor($this);
+        }
+
+        return $this;
+    }
+
+    public function removeInstructorTerm(Term $instructorTerm): static
+    {
+        if ($this->instructor_terms->removeElement($instructorTerm)) {
+            // set the owning side to null (unless already changed)
+            if ($instructorTerm->getInstructor() === $this) {
+                $instructorTerm->setInstructor(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Term>
+     */
+    public function getStudentTerms(): Collection
+    {
+        return $this->student_temrs;
+    }
+
+    public function addStudentTerm(Term $studentTerm): static
+    {
+        if (!$this->student_temrs->contains($studentTerm)) {
+            $this->student_temrs->add($studentTerm);
+            $studentTerm->setStudent($this);
+        }
+
+        return $this;
+    }
+
+    public function removeStudentTerm(Term $studentTerm): static
+    {
+        if ($this->student_temrs->removeElement($studentTerm)) {
+            // set the owning side to null (unless already changed)
+            if ($studentTerm->getStudent() === $this) {
+                $studentTerm->setStudent(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Address>
+     */
+    public function getAddresses(): Collection
+    {
+        return $this->addresses;
+    }
+
+    public function addAddress(Address $address): static
+    {
+        if (!$this->addresses->contains($address)) {
+            $this->addresses->add($address);
+            $address->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeAddress(Address $address): static
+    {
+        if ($this->addresses->removeElement($address)) {
+            // set the owning side to null (unless already changed)
+            if ($address->getUser() === $this) {
+                $address->setUser(null);
+            }
+        }
 
         return $this;
     }
