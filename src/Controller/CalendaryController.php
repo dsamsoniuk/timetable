@@ -53,13 +53,14 @@ final class CalendaryController extends AbstractController
             ->createQueryBuilder('t')
             ->select([
                 't.id',
-                'i.username as title', 
+                "concat(t.title, ', ', i.username) as title", 
                 "DATE_FORMAT(t.start_date, '".$exprDate."') as start", 
                 "DATE_FORMAT(t.end_date, '".$exprDate."') as end"
             ])
-            ->leftJoin('t.instructor', 'i',)
+            ->leftJoin('t.instructor', 'i')
             ->where('t.start_date >= :start')
             ->andWhere('t.end_date < :end')
+            // ->andWhere('i.is_active = :isActive')
             ->setParameter('start', $start)
             ->setParameter('end', $end)
             ->getQuery()
