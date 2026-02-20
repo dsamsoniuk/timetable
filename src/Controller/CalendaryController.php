@@ -3,8 +3,8 @@
 namespace App\Controller;
 
 use App\Repository\TermRepository;
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\ORM\Query\Parameter;
+use DateInterval;
+use DateTime;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -15,27 +15,13 @@ final class CalendaryController extends AbstractController
 {
     public function __construct(
         private TermRepository $termRepository
-    ){
-    }
+    ){}
+
     #[Route('/calendary', name: 'app_calendary')]
     public function month(Request $request): Response
     {
-        // $start = new \DateTime('first day of this month 00:00:00');
-        // $end   = new \DateTime('first day of next month 00:00:00');
-
-        // $terms = $this->termRepository
-        //     ->createQueryBuilder('t')
-        //     ->select(['t.id', 't.title', "DATE_FORMAT(t.start_date, '%Y-%m-%dT%H:%i:%s') as start", "DATE_FORMAT(t.end_date, '%Y-%m-%d') as end"])
-        //     ->where('t.start_date >= :start')
-        //     ->andWhere('t.end_date < :end')
-        //     ->setParameter('start', $start)
-        //     ->setParameter('end', $end)
-        //     ->getQuery()
-        //     ->getArrayResult()
-        //     ;
-
         return $this->render('calendary/index.html.twig', [
-            'calendar_type' => 'month',
+            'calendar_type' => 'date',
             'calendar_date' => null,
         ]);
     }
@@ -45,21 +31,23 @@ final class CalendaryController extends AbstractController
         $date = $request->query->get('date', '2026-02-17');
         
         return $this->render('calendary/index.html.twig', [
-            'calendar_type' => 'day',
+            'calendar_type' => 'datetime',
             'calendar_date' => $date,
         ]);
     }
-    #[Route('/calendary/month', name: 'app_calendary_month')]
-    public function getMonthData(
+    #[Route('/calendary/terms', name: 'app_calendary_terms')]
+    public function getTerms(
         Request $request
     ): Response
     {
         $format = $request->query->get('format', 'date');
+        $startDate = $request->query->get('startDate', '');
 
         $exprDate = $format === 'datetime' ? '%Y-%m-%dT%H:%i:%s' : '%Y-%m-%d';
 
-        $start = new \DateTime('first day of this month 00:00:00');
-        $end   = new \DateTime('first day of next month 00:00:00');
+        $start = new DateTime($startDate);
+        $end = new DateTime($startDate);
+        $end->add(new DateInterval('P30D'));
 
         $terms = $this->termRepository
             ->createQueryBuilder('t')
@@ -79,8 +67,5 @@ final class CalendaryController extends AbstractController
             ;
 
         return new JsonResponse($terms);
-        // return new JsonResponse([
-        //     ['title' => 'Jacek Placek', 'start' => '2026-02-17T10:00:00']
-        // ]);
     }
 }
