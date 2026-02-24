@@ -1,49 +1,49 @@
 
 <header>
 
- <nav class="navbar navbar-expand-lg navbar-dark bg-dark rounded" aria-label="Eighth navbar example">
+ <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Eighth navbar example">
     <div class="container-fluid">
-      <a class="navbar-brand" href="#">#</a>
+      <a class="navbar-brand" href="{{path('app_calendary')}}">Kalendarz </a>
       <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample07" aria-controls="navbarsExample07" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="navbar-collapse collapse" id="navbarsExample07" style="">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item">
+          {# <li class="nav-item">
                 <a class="nav-link" aria-current="page" href="{{path('app_main')}}">Main page</a>
-            </li>
+            </li> #}
             
-                <li class="nav-item">
+                {# <li class="nav-item">
                     <a class="nav-link" href="{{path('app_calendary')}}">Kalendarz </a>
-                </li>
+                </li> #}
 
             {% if app.user %}
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{path('admin')}}">Admin dashboard</a>
-                </li>
-
-                
-                <li class="nav-item">
-                    <a class="nav-link active" href="{{path('app_user_panel')}}">Welcome, {{ app.user.userIdentifier }}</a>
+                    <a class="nav-link active" href="{{path('app_user_panel')}}">Witaj, {{ app.user.userIdentifier }}</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ logout_path() }}">Logout</a>
+                    <a class="nav-link" href="{{ logout_path() }}">{{'logout'|trans}}</a>
                 </li>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{path('admin')}}">{{'admin panel'|trans}}</a>
+                    </li>
+                {% endif %}
             {% else %}
                 <li class="nav-item">
-                    <a class="nav-link" href="{{path('app_login')}}">Login</a>
+                    <a class="nav-link" href="{{path('app_login')}}">{{'login'|trans}}</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{path('app_register')}}">Register</a>
+                    <a class="nav-link" href="{{path('app_register')}}">Rejestracja</a>
                 </li>
             {% endif %}
 
         </ul>
-        <form>
+        {# <form>
           <input class="form-control" type="text" placeholder="Search example" aria-label="Search">
-        </form>
+        </form> #}
       </div>
     </div>
   </nav>

@@ -43,29 +43,21 @@ final class CalendaryController extends AbstractController
         $format = $request->query->get('format', 'date');
         $startDate = $request->query->get('startDate', '');
 
-        $exprDate = $format === 'datetime' ? '%Y-%m-%dT%H:%i:%s' : '%Y-%m-%d';
+        // $exprDate = $format === 'datetime' ? '%Y-%m-%dT%H:%i:%s' : '%Y-%m-%d';
 
         $start = new DateTime($startDate);
         $end = new DateTime($startDate);
         $end->add(new DateInterval('P30D'));
 
-        $terms = $this->termRepository
-            ->createQueryBuilder('t')
-            ->select([
-                't.id',
-                "concat(t.title, ', ', i.username) as title", 
-                "DATE_FORMAT(t.start_date, '".$exprDate."') as start", 
-                "DATE_FORMAT(t.end_date, '".$exprDate."') as end"
-            ])
-            ->leftJoin('t.instructor', 'i')
-            ->where('t.start_date >= :start')
-            ->andWhere('t.end_date < :end')
-            // ->andWhere('i.is_active = :isActive')
-            ->setParameter('start', $start)
-            ->setParameter('end', $end)
-            ->getQuery()
-            ->getArrayResult()
-            ;
+        if ($format === 'datetime') {
+            $exprDateFormat = '%Y-%m-%dT%H:%i:%s' ;
+            $terms = $this->termRepository->getByDay($start,$end, $exprDateFormat);
+
+        } else {
+            $exprDateFormat = '%Y-%m-%d' ;
+            $terms = $this->termRepository->getByMonth($start,$end, $exprDateFormat);
+        }
+        // $terms = $this->termRepository->getByMonth($start,$end, $exprDate);
 
         return new JsonResponse($terms);
     }

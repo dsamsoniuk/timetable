@@ -14,7 +14,7 @@ class Term
     private ?int $id = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private ?string $title = null;
+    private ?string $title = "";
 
     #[ORM\ManyToOne(inversedBy: 'instructor_terms')]
     #[ORM\JoinColumn(nullable: false)]
@@ -30,6 +30,7 @@ class Term
     #[ORM\Column]
     private ?\DateTime $end_date = null;
     public function __construct(){
+        $this->title = "";
         $this->start_date = new \DateTime();
         $this->end_date = new \DateTime();
     }

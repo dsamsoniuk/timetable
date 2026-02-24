@@ -26,11 +26,17 @@ document.addEventListener('DOMContentLoaded', function() {
                 window.location.href = url;
             }
         }
+
         return new Calendar(calendarEl, {
                 locale: 'pl',
                 buttonText: {
                     today: 'Dzisiaj',
                 },
+                height: 'auto',
+                // width: 400,
+                slotEventOverlap: false,   // events take full width
+                // eventMaxStack: termsFormat === 'datetime' ? 3 : 8,   // fewer columns → wider events
+                html: true,
                 allDayText: 'Cały dzień',
                 customButtons: {
                     myLinkButton: {
@@ -63,7 +69,17 @@ document.addEventListener('DOMContentLoaded', function() {
                         .then(res => res.json())
                         .then(data => success(data))
                         .catch(err => failure(err));
+                },
+                eventContent: function(arg) {
+                    return {
+                    html: arg.event.title   // render HTML instead of text
+                    };
                 }
+                // viewDidMount: function(info) {
+                //     if (info.view.type === 'timeGridDay') {
+                //         info.el.style.minHeight = '600px';
+                //     }
+                // }
             });
     }
 

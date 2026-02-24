@@ -16,20 +16,49 @@ class TermRepository extends ServiceEntityRepository
         parent::__construct($registry, Term::class);
     }
 
-//    /**
-//     * @return Term[] Returns an array of Term objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('t')
-//            ->andWhere('t.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('t.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+   public function getByMonth($start, $end, $exprDate): array
+   {
+       return $this->createQueryBuilder('t')
+            ->select([
+                't.id',
+                "concat(i.username, '<br>', s.username) as title", 
+                "DATE_FORMAT(t.start_date, '".$exprDate."') as start", 
+                "DATE_FORMAT(t.end_date, '".$exprDate."') as end"
+            ])
+            ->leftJoin('t.instructor', 'i')
+            ->leftJoin('t.student', 's')
+            ->where('t.start_date >= :start')
+            ->andWhere('t.end_date < :end')
+            // ->andWhere('i.is_active = :isActive')
+            ->setParameter('start', $start)
+            ->setParameter('end', $end)
+            ->getQuery()
+            ->getArrayResult();
+       ;
+   }
+   public function getByDay($start, $end, $exprDate): array
+   {
+       return $this->createQueryBuilder('t')
+            ->select([
+                't.id',
+                "concat(i.username, '<br>', s.username,'<br> tel.', stu_addr.phone, '<br>', 
+                DATE_FORMAT(t.start_date, '%H:%i'), ' -> ', DATE_FORMAT(t.end_date, '%H:%i'),
+                '<br>') as title", 
+                "DATE_FORMAT(t.start_date, '".$exprDate."') as start", 
+                "DATE_FORMAT(t.end_date, '".$exprDate."') as end"
+            ])
+            ->leftJoin('t.instructor', 'i')
+            ->leftJoin('t.student', 's')
+            ->leftJoin('s.addresses', 'stu_addr')
+            ->where('t.start_date >= :start')
+            ->andWhere('t.end_date < :end')
+            // ->andWhere('i.is_active = :isActive')
+            ->setParameter('start', $start)
+            ->setParameter('end', $end)
+            ->getQuery()
+            ->getArrayResult();
+       ;
+   }
 
 //    public function findOneBySomeField($value): ?Term
 //    {
