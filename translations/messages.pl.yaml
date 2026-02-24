@@ -1,0 +1,23 @@
+logout: 'Wyloguj się'
+login: 'Zaloguj się'
+register: 'Rejestracja'
+contact: 'Kontakt'
+'SendMessage': 'Wyślij wiadomość'
+Title: Tytuł
+Content: Wiadomość
+Send: Wyślij
+Instructor: Instruktor
+Student: Student
+Term: Termin
+ContactMessage: 'Wiadomości'
+Address: Adres
+'First Name': Imię
+'Last Name': Nazwisko
+Phone: Telefon
+User: Użytkownik
+'Is Active': 'Jest aktywny'
+Roles: Role
+'Is Verified': Zweryfikowny
+Username: 'Nazwa użutkownika'
+Password: Hasło
+'Repeat password': 'Powtórz hasło'
