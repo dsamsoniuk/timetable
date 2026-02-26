@@ -70,7 +70,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->instructor_terms = new ArrayCollection();
         $this->student_temrs = new ArrayCollection();
         $this->addresses = new ArrayCollection();
-        $this->setIsActive(true);
+        $this->setIsActive(false);
     }
     public function __toString(): string
     {
