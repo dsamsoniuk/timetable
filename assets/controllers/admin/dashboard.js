@@ -17,6 +17,12 @@ new Chart(ctx, {
         y: {
             beginAtZero: true
         }
+        },
+        plugins: {
+            title: {
+                display: true,
+                text: 'Example chart'
+            }
         }
     }
 });
@@ -37,6 +43,12 @@ new Chart(ctx2, {
         y: {
             beginAtZero: true
         }
+        },
+        plugins: {
+            title: {
+                display: true,
+                text: 'Example chart'
+            }
         }
     }
 });

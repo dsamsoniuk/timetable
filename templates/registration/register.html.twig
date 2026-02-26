@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Register{% endblock %}
+{% block title %}{{'Register'|trans}}{% endblock %}
 {% block stylesheets %}
     {{parent()}}
     {{ encore_entry_link_tags('login_panel') }}
@@ -28,10 +28,10 @@
                     {{ form_row(registrationForm.password.first, {attr: {class: 'form-control mb-2', placeholder: 'Password'}, label:false}) }}
                     {{ form_row(registrationForm.password.second, {attr: {class: 'form-control mb-2', placeholder: 'Repeat password'}, label:false}) }}
                     {{ form_row(registrationForm.agreeTerms, {attr: {class: 'm-2'}}) }}
-                    <a href="{{path('app_agreements')}}">Read terms</a>
+                    <a href="{{path('app_agreements')}}">{{'Read terms'|trans}}</a>
                     <br>
                     <br>
-                    <button type="submit" class="btn btn-primary w-100">Register</button>
+                    <button type="submit" class="btn btn-primary w-100">{{'Register'|trans}}</button>
 
                 {{ form_end(registrationForm) }}
             </div>

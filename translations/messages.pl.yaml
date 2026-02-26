@@ -21,3 +21,14 @@ Roles: Role
 Username: 'Nazwa użutkownika'
 Password: Hasło
 'Repeat password': 'Powtórz hasło'
+calendar: Kalendarz
+adminPanel: 'Panel admina'
+adminDashboard: 'Panel admina'
+misc: Różne
+Register: Rejestracja
+'Please sign in': 'Zaloguj się'
+'Remember me': 'Zapamiętaj mnie'
+'Read terms': 'Przeczytaj warunki'
+'Agree terms': 'Zgoda na warunki'
+'Your password is too weak. Please include letters, numbers, and symbols.': 'Twoje hasło jest za słabe. Prosze dodać litery, cyfry oraz symbole.'
+'Your password must be at least {{ limit }} characters': 'Twoje hasło musi zawierać conajmniej {{ limit }} znaków.'

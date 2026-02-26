@@ -1,0 +1,2 @@
+'Your password is too weak. Please include letters, numbers, and symbols.': 'Twoje hasło jest za słabe. Proszę dodać litery, cyfry oraz symbole.'
+'Your password must be at least {{ limit }} characters': 'Twoje hasło musi zawierać co najmniej {{ limit }} znaków.'
