@@ -56,8 +56,8 @@ composer run install
 
 # Screens
 
-![screen](screens/screen2.png)
-![screen](screens/screen1.png)
-![screen](screens/screen3.png)
-![screen](screens/screen4.png)
-![screen](screens/screen5.png)
+![screen](screens/s1.png)
+![screen](screens/s2.png)
+![screen](screens/s3.png)
+![screen](screens/s4.png)
+![screen](screens/s5.png)
