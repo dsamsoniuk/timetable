@@ -36,7 +36,7 @@ class TermCrudController extends AbstractCrudController
                 ->setRequired(true),
             // AssociationField::new('instructor')
             //     ->autocomplete(),
-            AssociationField::new('instructor')
+            AssociationField::new('worker')
                 ->setFormTypeOption('query_builder', $userRepo->createInstructorsQueryBuilder()),
             AssociationField::new('student')
                 ->setFormTypeOption('query_builder', $userRepo->createStudentQueryBuilder()),

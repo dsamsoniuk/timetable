@@ -47,8 +47,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @var Collection<int, Term>
      */
-    #[ORM\OneToMany(targetEntity: Term::class, mappedBy: 'instructor')]
-    private Collection $instructor_terms;
+    #[ORM\OneToMany(targetEntity: Term::class, mappedBy: 'worker')]
+    private Collection $worker_terms;
 
     /**
      * @var Collection<int, Term>
@@ -67,7 +67,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function __construct()
     {
-        $this->instructor_terms = new ArrayCollection();
+        $this->worker_terms = new ArrayCollection();
         $this->student_temrs = new ArrayCollection();
         $this->addresses = new ArrayCollection();
         $this->setIsActive(false);
@@ -186,27 +186,27 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @return Collection<int, Term>
      */
-    public function getInstructorTerms(): Collection
+    public function getWorkerTerms(): Collection
     {
-        return $this->instructor_terms;
+        return $this->worker_terms;
     }
 
-    public function addInstructorTerm(Term $instructorTerm): static
+    public function addInstructorTerm(Term $term): static
     {
-        if (!$this->instructor_terms->contains($instructorTerm)) {
-            $this->instructor_terms->add($instructorTerm);
-            $instructorTerm->setInstructor($this);
+        if (!$this->worker_terms->contains($term)) {
+            $this->worker_terms->add($term);
+            $term->setInstructor($this);
         }
 
         return $this;
     }
 
-    public function removeInstructorTerm(Term $instructorTerm): static
+    public function removeInstructorTerm(Term $term): static
     {
-        if ($this->instructor_terms->removeElement($instructorTerm)) {
+        if ($this->worker_terms->removeElement($term)) {
             // set the owning side to null (unless already changed)
-            if ($instructorTerm->getInstructor() === $this) {
-                $instructorTerm->setInstructor(null);
+            if ($term->getWorker() === $this) {
+                $term->setInstructor(null);
             }
         }
 

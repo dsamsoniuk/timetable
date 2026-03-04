@@ -16,9 +16,9 @@ class Term
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $title = "";
 
-    #[ORM\ManyToOne(inversedBy: 'instructor_terms')]
+    #[ORM\ManyToOne(inversedBy: 'worker_terms')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?User $instructor = null;
+    private ?User $worker = null;
 
     #[ORM\ManyToOne(inversedBy: 'student_temrs')]
     #[ORM\JoinColumn(nullable: false)]
@@ -51,14 +51,14 @@ class Term
         return $this;
     }
 
-    public function getInstructor(): ?User
+    public function getWorker(): ?User
     {
-        return $this->instructor;
+        return $this->worker;
     }
 
-    public function setInstructor(?User $instructor): static
+    public function setworker(?User $worker): static
     {
-        $this->instructor = $instructor;
+        $this->worker = $worker;
 
         return $this;
     }
