@@ -37,7 +37,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $this->createQueryBuilder('u')
             ->andWhere('u.roles LIKE :role')
             ->andWhere('u.is_active LIKE :isActive')
-            ->setParameter('role', '%ROLE_INSTRUCTOR%')
+            ->setParameter('role', '%ROLE_WORKER%')
             ->setParameter('isActive', 1)
             ;
     }
@@ -46,7 +46,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $this->createQueryBuilder('u')
             ->andWhere('u.roles LIKE :role')
             ->andWhere('u.is_active LIKE :isActive')
-            ->setParameter('role', '%ROLE_STUDENT%')
+            ->setParameter('role', '%ROLE_CUSTOMER%')
             ->setParameter('isActive', 1)
 ;
     }

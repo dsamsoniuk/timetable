@@ -53,8 +53,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @var Collection<int, Term>
      */
-    #[ORM\OneToMany(targetEntity: Term::class, mappedBy: 'student')]
-    private Collection $student_temrs;
+    #[ORM\OneToMany(targetEntity: Term::class, mappedBy: 'customer')]
+    private Collection $customer_terms;
 
     /**
      * @var Collection<int, Address>
@@ -68,7 +68,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function __construct()
     {
         $this->worker_terms = new ArrayCollection();
-        $this->student_temrs = new ArrayCollection();
+        $this->customer_terms = new ArrayCollection();
         $this->addresses = new ArrayCollection();
         $this->setIsActive(false);
     }
@@ -116,9 +116,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public static function getRoleList(): array{
         return [
             'Admin' => 'ROLE_ADMIN',
-            // 'Użytkownik'     => 'ROLE_USER',
-            'Instruktor' => 'ROLE_INSTRUCTOR',
-            'Student' => 'ROLE_STUDENT',
+            'Worker' => 'ROLE_WORKER',
+            'Customer' => 'ROLE_CUSTOMER',
         ];
     }
     /**
@@ -216,27 +215,27 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @return Collection<int, Term>
      */
-    public function getStudentTerms(): Collection
+    public function getCustomerTerms(): Collection
     {
-        return $this->student_temrs;
+        return $this->customer_terms;
     }
 
-    public function addStudentTerm(Term $studentTerm): static
+    public function addCustomerTerm(Term $term): static
     {
-        if (!$this->student_temrs->contains($studentTerm)) {
-            $this->student_temrs->add($studentTerm);
-            $studentTerm->setStudent($this);
+        if (!$this->customer_terms->contains($term)) {
+            $this->customer_terms->add($term);
+            $term->setStudent($this);
         }
 
         return $this;
     }
 
-    public function removeStudentTerm(Term $studentTerm): static
+    public function removeCustomerTerm(Term $term): static
     {
-        if ($this->student_temrs->removeElement($studentTerm)) {
+        if ($this->customer_terms->removeElement($term)) {
             // set the owning side to null (unless already changed)
-            if ($studentTerm->getStudent() === $this) {
-                $studentTerm->setStudent(null);
+            if ($term->getStudent() === $this) {
+                $term->setStudent(null);
             }
         }
 

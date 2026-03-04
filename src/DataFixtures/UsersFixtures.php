@@ -15,6 +15,7 @@ class UsersFixtures extends Fixture
         $user = new User();
         $user->setEmail('admin@test.pl');
         $user->setIsVerified(true);
+        $user->setIsActive(true);
         $user->setUsername('Admin');
         $user->setRoles(['ROLE_ADMIN']);
         $user->setPassword($this->userPasswordHasher->hashPassword($user, 'admin'));
@@ -23,16 +24,18 @@ class UsersFixtures extends Fixture
         $user = new User();
         $user->setEmail('pracownik@test.pl');
         $user->setIsVerified(true);
+        $user->setIsActive(true);
         $user->setUsername('Instruktor Joe');
-        $user->setRoles(['ROLE_INSTRUCTOR']);
+        $user->setRoles(['ROLE_WORKER']);
         $user->setPassword($this->userPasswordHasher->hashPassword($user, 'pracownik'));
         $manager->persist($user);
 
         $user = new User();
         $user->setEmail('student@test.pl');
         $user->setIsVerified(true);
+        $user->setIsActive(true);
         $user->setUsername('Student Jacek');
-        $user->setRoles(['ROLE_STUDENT']);
+        $user->setRoles(['ROLE_CUSTOMER']);
         $user->setPassword($this->userPasswordHasher->hashPassword($user, 'student'));
         $manager->persist($user);
 

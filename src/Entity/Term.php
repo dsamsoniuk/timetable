@@ -20,9 +20,9 @@ class Term
     #[ORM\JoinColumn(nullable: false)]
     private ?User $worker = null;
 
-    #[ORM\ManyToOne(inversedBy: 'student_temrs')]
+    #[ORM\ManyToOne(inversedBy: 'customer_terms')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?User $student = null;
+    private ?User $customer = null;
 
     #[ORM\Column]
     private ?\DateTime $start_date = null;
@@ -63,14 +63,14 @@ class Term
         return $this;
     }
 
-    public function getStudent(): ?User
+    public function getCustomer(): ?User
     {
-        return $this->student;
+        return $this->customer;
     }
 
-    public function setStudent(?User $student): static
+    public function setCustomer(?User $customer): static
     {
-        $this->student = $student;
+        $this->customer = $customer;
 
         return $this;
     }

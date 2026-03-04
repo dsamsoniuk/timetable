@@ -40,7 +40,7 @@ class InstructorCrudController extends AbstractCrudController
 
         return $qb
             ->andWhere('entity.roles LIKE :role')
-            ->setParameter('role', '%ROLE_INSTRUCTOR%');
+            ->setParameter('role', '%ROLE_WORKER%');
     }
     public function configureFields(string $pageName): iterable
     {
@@ -61,7 +61,7 @@ class InstructorCrudController extends AbstractCrudController
             ChoiceField::new('roles')
                 ->allowMultipleChoices()
                 ->setChoices(User::getRoleList())
-                ->setFormTypeOption('data', ['ROLE_INSTRUCTOR']),
+                ->setFormTypeOption('data', ['ROLE_WORKER']),
             BooleanField::new('isVerified')
                 ->setFormTypeOption('data',true),
 

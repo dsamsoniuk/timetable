@@ -33,3 +33,5 @@ Register: Rejestracja
 'Your password is too weak. Please include letters, numbers, and symbols.': 'Twoje hasło jest za słabe. Prosze dodać litery, cyfry oraz symbole.'
 'Your password must be at least {{ limit }} characters': 'Twoje hasło musi zawierać conajmniej {{ limit }} znaków.'
 'Your account is not active. Please contact with admin.': 'Twoje konto jest nie aktywne. Skontaktuj się z administratorem.'
+Worker: Pracownik
+Customer: Student

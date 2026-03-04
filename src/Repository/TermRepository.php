@@ -26,7 +26,7 @@ class TermRepository extends ServiceEntityRepository
                 "DATE_FORMAT(t.end_date, '".$exprDate."') as end"
             ])
             ->leftJoin('t.worker', 'i')
-            ->leftJoin('t.student', 's')
+            ->leftJoin('t.customer', 's')
             ->where('t.start_date >= :start')
             ->andWhere('t.end_date < :end')
             // ->andWhere('i.is_active = :isActive')
@@ -48,7 +48,7 @@ class TermRepository extends ServiceEntityRepository
                 "DATE_FORMAT(t.end_date, '".$exprDate."') as end"
             ])
             ->leftJoin('t.worker', 'i')
-            ->leftJoin('t.student', 's')
+            ->leftJoin('t.customer', 's')
             ->leftJoin('s.addresses', 'stu_addr')
             ->where('t.start_date >= :start')
             ->andWhere('t.end_date < :end')
